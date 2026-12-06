@@ -11,7 +11,7 @@ no tomes muy en cerio este repositorio mal escrito.
 # contenido
 ### Complejos ℂ
 esta hecha como una clase solo con metodos static.
-maneja las operaciones basicas (+,-,*,/,Ln,e^z,||z||,arg(z),conjugado(z)).
+maneja las operaciones (+,-,z*z,z*r,z*i,/,Ln,e^z,||z||,arg,conjugado,sen,cos,tan,arcsen,arccos,arctan).
 lo maneja en 3 modalidades:
 * creacion de nuevos vectores
 * el resultado se almacena en vector apuntado
@@ -19,7 +19,7 @@ lo maneja en 3 modalidades:
 opera con vectores de tamaño 2, donde seria [re,im]
 ### Cuateniones ℍ
 esta hecha como una clase solo con metodos static.
-maneja las operaciones basicas (+,-,*,/,Ln,e^z,||z||,conjugado(z)).
+maneja las operaciones basicas (+,-,H*H,H*r,/,Ln,e^H,||H||,conjugado,rotadorR3,angulo).
 lo maneja en 3 modalidades:
 * creacion de nuevos vectores
 * el resultado se almacena en vector apuntado
@@ -27,7 +27,7 @@ lo maneja en 3 modalidades:
 opera con vectores de tamaño 4, donde seria [re,i,j,k]
 ### Octaniones 𝕆
 esta hecha como una clase solo con metodos static.
-maneja las operaciones basicas (+,-,*,/,Ln,e^z,||z||,conjugado(z)).
+maneja las operaciones basicas (+,-,O*O,/,Ln,e^O,||O||,conjugado(O)).
 lo maneja en 3 modalidades:
 * creacion de nuevos vectores
 * el resultado se almacena en vector apuntado
@@ -36,7 +36,7 @@ opera con vectores de tamaño 8, donde seria [e0,e1,e2,e3,e4,e5,e6,e7]
 debo apuntar que el algoritmo de multiplicacion y divicion no es el mas optimo posible.
 ### Sedeniones 𝕊
 esta hecha como una clase solo con metodos static.
-maneja las operaciones basicas (+,-,*,conjugado(z)).
+maneja las operaciones basicas (+,-,S*S,conjugado(S)).
 lo maneja en 3 modalidades:
 * creacion de nuevos vectores
 * el resultado se almacena en vector apuntado
