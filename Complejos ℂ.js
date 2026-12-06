@@ -1,20 +1,31 @@
 class complejos{//hecho por el pentaquark neutro y neutral auream
 //operadores que retornan un nuevo vector o un numero
 static suma(a,b){return [a[0]+b[0],a[1]+b[1]]}
-static resta(a,b){return [a[0]-b[0],a[1]-b[1]]}
-static multiplicacion(a,b){return [(a[0]*b[0])-a[1]*b[1],a[0]*b[1]+b[0]*a[1]]}
-static divicion(a,b){const G=(b[0]**2)+(b[1]**2);return [((a[0]*b[0])+a[1]*b[1])/G,(b[0]*a[1]-a[0]*b[1])/G]}
+static rest(a,b){return [a[0]-b[0],a[1]-b[1]]}
+static multz(a,b){return [(a[0]*b[0])-a[1]*b[1],a[0]*b[1]+b[0]*a[1]]}
+static multR(a,R){return [a[0]*R,a[1]*R]}//donde R es un real
+static multI(a,I){return [-a[1],a[0]]}//donde R es un complejo puro 
+static divz(a,b){const G=(b[0]**2)+(b[1]**2);return [((a[0]*b[0])+a[1]*b[1])/G,(b[0]*a[1]-a[0]*b[1])/G]}
 static conjugado(a){return [a[0],-a[1]]}
 static Ln(a){return [Math.log(Math.hypot(a[1],a[0])),Math.atan2(a[1],a[0])]}
 static exp(a){const pa=Math.exp(a[0]);return [(Math.cos(a[1])*pa),(Math.sin(a[1])*pa)]}
+static zpowNR(z,N){let dat1=Math.atan2(z[1],z[0])*N,dat2=Math.pow(Math.hypot(z[0],z[1]),N);return [(Math.cos(dat1))*dat2,Math.sin(dat1)*dat2];}//donde N es un numero real
 static arg(a){return Math.atan2(a[1],a[0]);}
 static validar(a){return (!isNaN(a[0])&&!isNaN(a[1]))}
 static modulo(a){return (a[0]**2+a[1]**2)**0.5}
+static sen(a){let z1=this.exp([-a[1],a[0]]),z2=this.exp([a[1],-a[0]]);return [(z1[1]-z2[1])*0.5,-(z1[0]-z2[0])*0.5]}
+static cos(a){let z1=this.exp([-a[1],a[0]]),z2=this.exp([a[1],-a[0]]);return [(z1[0]+z2[0])*0.5,(z1[1]+z2[1])*0.5]}
+static tan(a){let z1=this.exp([-a[1],a[0]]),z2=this.exp([a[1],-a[0]]);return this.divz([(z1[1]-z2[1])*0.5,-(z1[0]-z2[0])*0.5],[(z1[0]+z2[0])*0.5,(z1[1]+z2[1])*0.5])}
+static arcsen(a){let z1=[(a[0]**2)-(a[1]**2),(a[0]*a[1])*2],z2=[-a[1],a[0]];z1=this.zpowNR([1-z1[0],-z1[1]],0.5);z1[0]=z1[0]+z2[0],z1[1]=z1[1]+z2[1];return [Math.atan2(z1[1],z1[0]),-Math.log(Math.hypot(z1[0],z1[1]))]}
+static arccos(a){let z1=[(a[0]**2)-(a[1]**2),(a[0]*a[1])*2];z1=this.multI(this.zpowNR([1-z1[0],-z1[1]],0.5),[0,1]);z1[0]=a[0]+z1[0],z1[1]=a[1]+z1[1];return [Math.atan2(z1[1],z1[0]),-Math.log(Math.hypot(z1[0],z1[1]))]}
+static arctan(ar){let z1=this.divz([-a[0],1-ar.a[1]],[ar.a[0],1+ar.a[1]]);return [Math.atan2(z1[1],z1[0])*0.5,-Math.log(Math.hypot(z1[0],z1[1]))*0.5]}
 //operadores que modifican una salida
 static s_suma(a,b,salida){salida[0]=a[0]+b[0],salida[1]=a[1]+b[1];}
-static s_resta(a,b,salida){salida[0]=a[0]-b[0],salida[1]=a[1]-b[1];}
-static s_multiplicacion(a,b,salida){salida[0]=(a[0]*b[0])-a[1]*b[1],salida[1]=a[0]*b[1]+b[0]*a[1];}
-static s_divicion(a,b,salida){const G=(b[0]**2)+(b[1]**2);salida[0]=((a[0]*b[0])+a[1]*b[1])/G,salida[1]=(b[0]*a[1]-a[0]*b[1])/G;}
+static s_rest(a,b,salida){salida[0]=a[0]-b[0],salida[1]=a[1]-b[1];}
+static s_multz(a,b,salida){salida[0]=(a[0]*b[0])-a[1]*b[1],salida[1]=a[0]*b[1]+b[0]*a[1];}
+static s_multR(a,R){return salida[0]=a[0]*R,salida[1]=a[1]*R;}//donde R es un real
+static s_multI(a,I){return salida[0]=-a[1],salida[1]=a[0];}//donde R es un complejo puro 
+static s_div(a,b,salida){const G=(b[0]**2)+(b[1]**2);salida[0]=((a[0]*b[0])+a[1]*b[1])/G,salida[1]=(b[0]*a[1]-a[0]*b[1])/G;}
 static s_conjugado(a,salida){salida[0]=a[0],salida[1]=-a[1];}
 static s_Ln(a,salida){salida[0]=Math.log(Math.hypot(a[1],a[0])),salida[1]=Math.atan2(a[1],a[0]);}
 static s_exp(a,salida){const pa=Math.exp(a[0]);salida[0]=(Math.cos(a[1])*pa),salida[1]=(Math.sin(a[1])*pa);}
